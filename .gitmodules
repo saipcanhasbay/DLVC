@@ -1,0 +1,3 @@
+[submodule "dlvc_ss24"]
+	path = dlvc_ss24
+	url = https://smithers.cvl.tuwien.ac.at/lweijler/dlvc_ss24.git
