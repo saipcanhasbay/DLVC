@@ -32,7 +32,7 @@ if __name__ == "__main__":
     transform = v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])
 
     train_data = CIFAR10Dataset(
-        fdir="your_path_to_the_dataset", subset=Subset.TRAINING, transform=transform
+        fdir="cifar-10-batches-py", subset=Subset.TRAINING, transform=transform
     )
     train_data_loader = torch.utils.data.DataLoader(
         train_data, batch_size=8, shuffle=False, num_workers=2

@@ -7,4 +7,6 @@ dependencies:
   - matplotlib
   - ipykernel
   - ipywidgets
+  - tqdm
+  - wandb
   - pip

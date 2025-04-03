@@ -1,0 +1,24 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SS25 Assignment 1: viz.py",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "assignment_1_code.viz",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/dlvc_ss25/assignments/assignment_1/"
+        },     
+        {
+            "name": "SS24 Assignment 1: viz.py",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "dlvc.viz",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/dlvc_ss24/assignments/assignment_1"
+        }     
+    ]
+}
