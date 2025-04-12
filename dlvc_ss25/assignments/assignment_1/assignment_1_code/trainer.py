@@ -3,8 +3,8 @@ from typing import Tuple
 from abc import ABCMeta, abstractmethod
 from pathlib import Path
 from tqdm import tqdm
-from metrics import Accuracy
-from datasets import cifar10
+from assignment_1_code.metrics import Accuracy
+from assignment_1_code.datasets import cifar10
 import warnings
 
 # for wandb users:
@@ -124,11 +124,7 @@ class ImgClassificationTrainer(BaseTrainer):
         )
 
         # initialize WandBLogger
-        run_name = (
-            self.model.net._get_name()
-            if self.model.net
-            else self.model.__class__.__name__
-        )
+        run_name = self.model.__class__.__name__
         self.wandb_logger = WandBLogger(
             enabled=True, model=self.model, run_name=run_name
         )

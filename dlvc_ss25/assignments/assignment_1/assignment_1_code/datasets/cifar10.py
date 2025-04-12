@@ -5,25 +5,7 @@ import os
 import logging
 import torchvision.transforms.v2 as v2
 from assignment_1_code.datasets.dataset import Subset, ClassificationDataset
-
-# constants
-cifar10_expected_training_filenames = [
-    "data_batch_1",
-    "data_batch_2",
-    "data_batch_3",
-    "data_batch_4",
-]
-cifar10_expected_validation_filenames = [
-    "data_batch_5",
-]
-cifar10_expected_test_filenames = [
-    "test_batch",
-]
-cifar10_expected_filesnames = (
-    cifar10_expected_training_filenames
-    + cifar10_expected_validation_filenames
-    + cifar10_expected_test_filenames
-)
+from constants import *
 
 
 class CIFAR10Dataset(ClassificationDataset):
@@ -88,11 +70,11 @@ class CIFAR10Dataset(ClassificationDataset):
 
         # define filenames according to the specified subset
         if self.subset == Subset.TRAINING:
-            filenames = cifar10_expected_training_filenames
+            filenames = CIFAR10_expected_training_filenames
         elif self.subset == Subset.VALIDATION:
-            filenames = cifar10_expected_validation_filenames
+            filenames = CIFAR10_expected_validation_filenames
         elif self.subset == Subset.TEST:
-            filenames = cifar10_expected_test_filenames
+            filenames = CIFAR10_expected_test_filenames
         else:
             raise ValueError(f"Unexpected subset `{self.subset}`.")
 
@@ -111,7 +93,9 @@ class CIFAR10Dataset(ClassificationDataset):
 
         # reshape loaded images to obtain images of shape [N, 32, 32, 3]
         images = np.concatenate(images_list)
-        images = images.reshape(-1, 3, 32, 32)  # shape: [N, 3, 32, 32]
+        images = images.reshape(
+            -1, 3, CIFAR_IMAGE_SIZE, CIFAR_IMAGE_SIZE
+        )  # shape: [N, 3, 32, 32]
         images = images.transpose((0, 2, 3, 1))  # shape: [N, 32, 32, 3]
         images = images.astype(np.uint8)  # ensure [0, 255) range
 
@@ -162,7 +146,7 @@ class CIFAR10Dataset(ClassificationDataset):
             )
 
         # check if the directory contains all the required files
-        for filename in cifar10_expected_filesnames:
+        for filename in CIFAR10_expected_filesnames:
             filename = os.path.join(fdir, filename)
             if not os.path.isfile(filename):
                 raise ValueError(

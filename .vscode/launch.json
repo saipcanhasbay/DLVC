@@ -5,6 +5,24 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "SS25 Assignment 1: train.py",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train",
+            "args": [],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/dlvc_ss25/assignments/assignment_1/"
+        },     
+        {
+            "name": "SS25 Assignment 1: test.py",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "test",
+            "args": [],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/dlvc_ss25/assignments/assignment_1/"
+        },     
+        {
             "name": "SS25 Assignment 1: viz.py",
             "type": "debugpy",
             "request": "launch",
