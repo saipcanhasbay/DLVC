@@ -16,6 +16,7 @@ from assignment_1_code.datasets.dataset import Subset
 from constants import *
 from torchvision.models import resnet18
 from assignment_1_code.models.cnn import SimpleCNN
+from assignment_1_code.models.vit import VisionTransformer
 
 
 def train(args):
@@ -26,21 +27,67 @@ def train(args):
     ## For device handling you can take a look at pytorch documentation
 
     # initialize training and validations transforms
-    train_transform = v2.Compose(
-        [
-            v2.ToImage(),
-            v2.ToDtype(torch.float32, scale=True),
-            # data augmentation by a random crop to introduce translations
-            v2.RandomCrop(size=(CIFAR_IMAGE_SIZE, CIFAR_IMAGE_SIZE), padding=4),
-            # data augmentation by a horizontally flip
-            v2.RandomHorizontalFlip(),
-            # data augmentation by a gaussian blur
-            # v2.RandomApply([v2.GaussianBlur(3)]),
-            # data augmentation by random rotation
-            # v2.RandomRotation(20),
-            v2.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
-        ]
-    )
+    if args.model == "resnet":
+        train_transform = v2.Compose(
+            [
+                v2.ToImage(),
+                v2.ToDtype(torch.float32, scale=True),
+                # data augmentation by a random crop to introduce translations
+                v2.RandomCrop(
+                    size=(CIFAR_IMAGE_SIZE, CIFAR_IMAGE_SIZE), padding=4
+                ),
+                # data augmentation by a horizontally flip
+                v2.RandomHorizontalFlip(),
+                # data augmentation by a gaussian blur
+                # v2.RandomApply([v2.GaussianBlur(3)]),
+                # data augmentation by random rotation
+                # v2.RandomRotation(20),
+                v2.Normalize(
+                    mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]
+                ),
+            ]
+        )
+    elif args.model == "cnn":
+        train_transform = v2.Compose(
+            [
+                v2.ToImage(),
+                v2.ToDtype(torch.float32, scale=True),
+                # data augmentation by a random crop to introduce translations
+                v2.RandomCrop(
+                    size=(CIFAR_IMAGE_SIZE, CIFAR_IMAGE_SIZE), padding=4
+                ),
+                # data augmentation by a horizontally flip
+                v2.RandomHorizontalFlip(),
+                # data augmentation by a gaussian blur
+                # v2.RandomApply([v2.GaussianBlur(3)]),
+                # data augmentation by random rotation
+                # v2.RandomRotation(20),
+                v2.Normalize(
+                    mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]
+                ),
+            ]
+        )
+    elif args.model == "vit":
+        train_transform = v2.Compose(
+            [
+                v2.ToImage(),
+                v2.ToDtype(torch.float32, scale=True),
+                # data augmentation by a random crop to introduce translations
+                v2.RandomCrop(
+                    size=(CIFAR_IMAGE_SIZE, CIFAR_IMAGE_SIZE), padding=4
+                ),
+                # data augmentation by a horizontally flip
+                v2.RandomHorizontalFlip(),
+                # data augmentation by a gaussian blur
+                # v2.RandomApply([v2.GaussianBlur(3)]),
+                # data augmentation by random rotation
+                # v2.RandomRotation(20),
+                v2.Normalize(
+                    mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]
+                ),
+            ]
+        )
+
     val_transform = v2.Compose(
         [
             v2.ToImage(),
@@ -85,6 +132,7 @@ def train(args):
 
         model = DeepClassifier(net=model_resnet)
 
+        # create a separate directory for saved models
         model_save_dir = Path("saved_models")
         model_save_dir.mkdir(exist_ok=True)
     elif args.model == "cnn":
@@ -101,9 +149,34 @@ def train(args):
         # create a separate directory for saved models
         model_save_dir = Path("cnn_saved_models")
         model_save_dir.mkdir(exist_ok=True)
+    elif args.model == "vit":
+        # set hyperparameters for the Vision Transformer
+        patch_size = 4
+        dim = 128  # embedding dimension
+        depth = 6  # number of transformer blocks
+        heads = 8  # number of attention heads
+        mlp_ratio = 4
+        qkv_bias = True
+
+        # initialize the custom Vision Transformer model
+        model = VisionTransformer(
+            image_size=CIFAR_IMAGE_SIZE,
+            patch_size=patch_size,
+            num_classes=n_classes,
+            dim=dim,
+            depth=depth,
+            heads=heads,
+            mlp_ratio=mlp_ratio,
+            qkv_bias=qkv_bias,
+            dropout=args.dropout_rate,
+        )
+
+        # create a separate directory for saved models
+        model_save_dir = Path("vit_saved_models")
+        model_save_dir.mkdir(exist_ok=True)
     else:
         raise ValueError(
-            f"Unexpected model {args.model}. Allowed: 'resnet', 'cnn'."
+            f"Unexpected model {args.model}. Allowed: 'resnet', 'cnn', 'vit'."
         )
 
     model.to(device)
@@ -160,8 +233,8 @@ if __name__ == "__main__":
     args.gpu_id = 0
     args.num_epochs = 30
 
-    # indicate which model to use - available 'resnet', 'cnn'
-    args.model = "cnn"
+    # indicate which model to use - available 'resnet', 'cnn', 'vit'
+    args.model = "vit"
 
     # optimizer learning rate
     args.lr = 0.003

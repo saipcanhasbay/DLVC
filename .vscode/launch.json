@@ -14,10 +14,28 @@
             "cwd": "${workspaceFolder}/dlvc_ss25/assignments/assignment_1/"
         },     
         {
+            "name": "SS25 Assignment 1: train_vit.py",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train_vit",
+            "args": [],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/dlvc_ss25/assignments/assignment_1/"
+        },     
+        {
             "name": "SS25 Assignment 1: test.py",
             "type": "debugpy",
             "request": "launch",
             "module": "test",
+            "args": [],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/dlvc_ss25/assignments/assignment_1/"
+        },     
+        {
+            "name": "SS25 Assignment 1: test_vit.py",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "test_vit",
             "args": [],
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}/dlvc_ss25/assignments/assignment_1/"

@@ -13,6 +13,7 @@ from assignment_1_code.datasets.dataset import Subset
 from constants import *
 from tqdm import tqdm
 from assignment_1_code.models.cnn import SimpleCNN
+from assignment_1_code.models.vit import VisionTransformer
 
 
 def test(args):
@@ -77,6 +78,30 @@ def test(args):
             n_classes=n_classes,
             dropout_rate=0.0,
             batch_norm=True,
+        )
+    elif args.model == "vit":
+        args.path_to_trained_model = "vit_saved_models/model_best.pth"
+
+        # set hyperparameters for the Vision Transformer
+        patch_size = 2
+        dim = 128  # embedding dimension
+        depth = 6  # number of transformer blocks
+        heads = 8  # number of attention heads
+        mlp_ratio = 4
+        qkv_bias = True
+
+
+        # initialize the custom Vision Transformer model
+        model = VisionTransformer(
+            image_size=CIFAR_IMAGE_SIZE,
+            patch_size=patch_size,
+            num_classes=n_classes,
+            dim=dim,
+            depth=depth,
+            heads=heads,
+            mlp_ratio=mlp_ratio,
+            qkv_bias=qkv_bias,
+            dropout=0.0,
         )
     else:
         raise ValueError(
@@ -148,7 +173,7 @@ if __name__ == "__main__":
     os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu_id)
     args.gpu_id = 0
 
-    # indicate which model to use - available 'resnet', 'cnn'
-    args.model = "cnn"
+    # indicate which model to use - available 'resnet', 'cnn', 'vit'
+    args.model = "vit"
 
     test(args)

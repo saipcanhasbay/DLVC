@@ -1,6 +1,98 @@
 # Notes
 
+## Test results
+
+| Test Measure       | Resnet* | CNN*   | ViT*   | Resnet | CNN    | ViT    |
+| ------------------ | ------- | ------ | ------ | ------ | ------ | ------ |
+| Accuracy           | 0.8306  | 0.8222 | 0.7779 | 0.8187 | 0.8068 | 0.7645 |
+| Per-Class Accuracy | 0.8306  | 0.8222 | 0.7779 | 0.8187 | 0.8068 | 0.7645 |
+| Loss               | 0.5368  | 0.5239 | 0.6619 | 0.5646 | 0.5567 | 0.6812 |
+
 ## Part 6
+
+### VIT
+
+patch_size = 4
+dim = 128  # embedding dimension
+depth = 6  # number of transformer blocks
+heads = 8  # number of attention heads
+mlp_ratio = 4
+qkv_bias = True
+learning rate: 0.001
+learning rate scheduler: ExponentialLR(gamma=0.9)
+batch size: 128
+weight decay: 0
+dropout rate: 0.0
+transforms: random crop, horizontal flip
+
+The training and validations results can be found:
+- [wandb training/validation plots](https://wandb.ai/saipcanhasbay-tu-wien/hasbay-DLVC-A1-project/runs/yvgjeggp)
+- [wandb log file](dlvc_ss25\assignments\assignment_1\wandb\run-20250412_180030-yvgjeggp\files\output.log)
+
+
+The test results are:
+
+- Date: 14.04.2025
+- Time: 11:13
+
+```
+test loss: 0.6619589494753487
+
+accuracy: 0.7779
+per class accuracy: 0.7779
+Accuracy for class: plane is 0.78
+Accuracy for class: car   is 0.85
+Accuracy for class: bird  is 0.68
+Accuracy for class: cat   is 0.66
+Accuracy for class: deer  is 0.74
+Accuracy for class: dog   is 0.70
+Accuracy for class: frog  is 0.85
+Accuracy for class: horse is 0.77
+Accuracy for class: ship  is 0.89
+Accuracy for class: truck is 0.85
+```
+
+### VIT
+
+patch_size = 4
+dim = 128  # embedding dimension
+depth = 6  # number of transformer blocks
+heads = 8  # number of attention heads
+mlp_ratio = 4
+qkv_bias = True
+learning rate: 0.001
+learning rate scheduler: ExponentialLR(gamma=0.9)
+batch size: 128
+weight decay: 1e-5
+dropout rate: 0.2
+transforms: random crop, horizontal flip
+
+The training and validations results can be found:
+- [wandb training/validation plots](https://wandb.ai/saipcanhasbay-tu-wien/hasbay-DLVC-A1-project/runs/yvgjeggp)
+- [wandb log file](dlvc_ss25\assignments\assignment_1\wandb\run-20250412_180030-yvgjeggp\files\output.log)
+
+
+The test results are:
+
+- Date: 14.04.2025
+- Time: 11:44
+
+```
+test loss: 0.6812175402912912
+
+accuracy: 0.7645
+per class accuracy: 0.7645
+Accuracy for class: plane is 0.80
+Accuracy for class: car   is 0.85
+Accuracy for class: bird  is 0.69
+Accuracy for class: cat   is 0.51
+Accuracy for class: deer  is 0.71
+Accuracy for class: dog   is 0.73
+Accuracy for class: frog  is 0.84
+Accuracy for class: horse is 0.80
+Accuracy for class: ship  is 0.86
+Accuracy for class: truck is 0.86
+```
 
 ### CNN
 
