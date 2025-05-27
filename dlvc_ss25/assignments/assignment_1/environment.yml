@@ -1,0 +1,12 @@
+name: DLVC
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - numpy
+  - matplotlib
+  - ipykernel
+  - ipywidgets
+  - tqdm
+  - wandb
+  - pip
