@@ -5,7 +5,8 @@ import torchvision.transforms.v2 as v2
 import os
 import matplotlib.pyplot as plt
 import numpy as np
-os.chdir(os.getcwd() + "change to your working directory if necessary")
+
+from constants import OXFORD_PETS_DATASET_PATH
 
 
 from train import OxfordPetsCustom
@@ -27,7 +28,7 @@ if __name__ == '__main__':
                             v2.ToDtype(torch.long, scale=False),
                             v2.Resize(size=(64,64), interpolation=v2.InterpolationMode.NEAREST)])
 
-    train_data = OxfordPetsCustom(root="change to the path were your dataset is stored", 
+    train_data = OxfordPetsCustom(root=OXFORD_PETS_DATASET_PATH, 
                             split="trainval",
                             target_types='segmentation', 
                             transform=train_transform,

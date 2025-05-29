@@ -11,7 +11,7 @@ from dlvc.dataset.oxfordpets import  OxfordPetsCustom
 from dlvc.metrics import SegMetrics
 from dlvc.trainer import ImgSemSegTrainer
 
-
+from constants import OXFORD_PETS_DATASET_PATH
 
 def train(args):
 
@@ -31,14 +31,14 @@ def train(args):
                             v2.ToDtype(torch.long, scale=False),
                             v2.Resize(size=(64,64), interpolation=v2.InterpolationMode.NEAREST)])
 
-    train_data = OxfordPetsCustom(root="path_to_dataset", 
+    train_data = OxfordPetsCustom(root=OXFORD_PETS_DATASET_PATH, 
                             split="trainval",
                             target_types='segmentation', 
                             transform=train_transform,
                             target_transform=train_transform2,
                             download=True)
 
-    val_data = OxfordPetsCustom(root="path_to_dataset", 
+    val_data = OxfordPetsCustom(root=OXFORD_PETS_DATASET_PATH, 
                             split="test",
                             target_types='segmentation', 
                             transform=val_transform,
