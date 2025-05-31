@@ -1,7 +1,7 @@
 import torch
 import wandb
 
-wandb.login(key="your wandb key")
+wandb.login(key="bf1d5853f9baec95fd72c68b8ce59ea9e6805d2a")
 class WandBLogger:
 
     def __init__(self, enabled=True, 
@@ -13,9 +13,9 @@ class WandBLogger:
 
 
         if self.enabled:
-            wandb.init(entity="your entity",
-                        project="your project",
-                        group="your run group")
+            wandb.init(entity="saipcanhasbay-tu-wien",
+                project="hasbay-DLVC-A2-project",
+                group="hasbay-DLVC-A2-group",)
             if run_name is None:
                 wandb.run.name = wandb.run.id    
             else:

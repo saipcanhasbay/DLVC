@@ -5,7 +5,7 @@ from typing import Tuple
 from abc import ABCMeta, abstractmethod
 from pathlib import Path
 from tqdm import tqdm
-from metrics import SegMetrics
+from dlvc.metrics import SegMetrics
 from torchvision.datasets import VisionDataset
 from dlvc.dataset.oxfordpets import OxfordPetsCustom
 
@@ -62,6 +62,7 @@ class ImgSemSegTrainer(BaseTrainer):
         training_save_dir: Path,
         batch_size: int = 4,
         val_frequency: int = 5,
+        model_name_postfix: str = ""
     ):
         """
         Args and Kwargs:
@@ -79,6 +80,7 @@ class ImgSemSegTrainer(BaseTrainer):
             batch_size (int): number of samples in one batch
             val_frequency (int): how often validation is conducted during training (if it is 5 then every 5th
                                 epoch we evaluate model on validation set)
+            model_name_postfix (str): Posfix for the WanDB model run_name
 
         What does it do:
             - Stores given variables as instance variables for use in other class methods e.g. self.model = model.
@@ -127,7 +129,7 @@ class ImgSemSegTrainer(BaseTrainer):
         )
 
         # initialize WandBLogger
-        run_name = self.model.net._get_name()
+        run_name = self.model.net._get_name() + model_name_postfix
         self.wandb_logger = WandBLogger(
             enabled=True, model=self.model, run_name=run_name
         )
