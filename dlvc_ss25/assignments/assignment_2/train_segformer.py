@@ -65,28 +65,65 @@ def train(args):
                                 target_transform=val_transform2)
 
 
-    device = ...
+    model_name_postfix = f"_{args.dataset}"
+    # if CUDA exist, set device to the requested GPU otherwise use CPU
+    if torch.cuda.is_available():
+        gpu_id = args.gpu_id
+        if gpu_id < 0 or gpu_id >= torch.cuda.device_count():
+            raise ValueError(f"Requested GPU ID {gpu_id} is not available. ")
+        device = torch.device(f"cuda:{gpu_id}")
+    else:
+        device = torch.device("cpu")
 
-    model = DeepSegmenter(...)
-    # If you are in the fine-tuning phase:
-    if args.dataset == 'oxford':
-        ##TODO update the encoder weights of the model with the loaded weights of the pretrained model
-        # e.g. load pretrained weights with: state_dict = torch.load("path to model", map_location='cpu')
-        ...
-        ##
-    model.to(device)
-    optimizer = ...
-    loss_fn = ... # remember to ignore label value 255 when training with the Cityscapes datset
+    # initialize the model
+    seg_former = SegFormer(num_classes=len(train_data.classes_seg))
+    model = DeepSegmenter(seg_former).to(device)
+
+    # Case: fine-tuning phase
+    if args.dataset == 'oxford' and args.pretrained_encoder_path is not None:
+        model_name_postfix += f"_finetuning"
+
+        # load the encoder weights from a checkpoint
+        loaded = torch.load(args.pretrained_encoder_path, map_location="cpu")
+
+        # set strict=False such that `linear_pred` layers for 3-class output are
+        # not overwritten
+        model.net.encoder.load_state_dict(loaded, strict=False)
+
+        # freeze all encoder parameters if necessary
+        if args.freeze_encoder:
+            model_name_postfix += f"_freeze_encoder"
+            for p in model.net.encoder.parameters():
+                p.requires_grad_(False)
+    else:
+        model_name_postfix += f"_from-scratch"
+
+
+    # initialize optimizer with the unfrozen parameters    
+    optimizer = torch.optim.AdamW(
+        params=filter(lambda p: p.requires_grad, model.parameters()),
+        lr=args.lr,
+        amsgrad=True,
+    )
+
+    lr_scheduler = torch.optim.lr_scheduler.ExponentialLR(
+        optimizer=optimizer, gamma=0.98
+    )
+
+    # initialize the loss function
+    if args.dataset == "city":
+        # ignore label value 255 when training with the Cityscapes datset
+        loss_fn = torch.nn.CrossEntropyLoss(ignore_index=255)
+    else:
+        loss_fn = torch.nn.CrossEntropyLoss()
     
     train_metric = SegMetrics(classes=train_data.classes_seg)
     val_metric = SegMetrics(classes=val_data.classes_seg)
-    val_frequency = 2 # for 
+    val_frequency = 2
 
-    model_save_dir = Path("saved_models")
-    model_save_dir.mkdir(exist_ok=True)
+    model_save_dir = Path(f"{args.save_dir}/segformer_{model_name_postfix}")
+    model_save_dir.mkdir(parents=True, exist_ok=True)
 
-    lr_scheduler = ...
-    
     trainer = ImgSemSegTrainer(model, 
                     optimizer,
                     loss_fn,
@@ -99,22 +136,51 @@ def train(args):
                     args.num_epochs, 
                     model_save_dir,
                     batch_size=64,
-                    val_frequency = val_frequency)
+                    val_frequency = val_frequency,
+                    model_name_postfix=model_name_postfix)
     trainer.train()
     # see Reference implementation of ImgSemSegTrainer
     # just comment if not used
     trainer.dispose() 
 
 if __name__ == "__main__":
-    args = argparse.ArgumentParser(description='Training')
-    args.add_argument('-d', '--gpu_id', default='0', type=str,
-                      help='index of which GPU to use')
-    
-    if not isinstance(args, tuple):
-        args = args.parse_args()
-    os.environ['CUDA_VISIBLE_DEVICES'] = str(args.gpu_id)
-    args.gpu_id = 0
-    args.num_epochs = 31
-    args.dataset = "oxford"
+    parser = argparse.ArgumentParser(description="Training SegFormer")
+    parser.add_argument(
+        "-d", "--gpu_id", default="0", type=int, help="Index of which GPU to use"
+    )
+    parser.add_argument(
+        "--dataset",
+        type=str,
+        required=True,
+        choices=["oxford", "city"],
+        help="Which dataset to train on: 'oxford' or 'city'.",
+        default="oxford",
+    )
+    parser.add_argument(
+        "--pretrained_encoder_path",
+        type=str,
+        default=None,
+        help="Load these weights into `model.encoder` for fine-tuning.",
+    )
+    parser.add_argument(
+        "--freeze_encoder",
+        action="store_true",
+        help="Do not train encoder layers (i.e., only decoder is trained).",
+    )
+    parser.add_argument(
+        "--num_epochs", type=int, default=31, help="Number of training epochs."
+    )
+    parser.add_argument(
+        "--lr", type=float, default=0.001, help="Learning rate for AdamW."
+    )
+    parser.add_argument(
+        "--save_dir",
+        type=str,
+        default="saved_models",
+        help="Directory where checkpoints (best/last) are written.",
+    )
+
+    args = parser.parse_args()
+    os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu_id)
 
     train(args)

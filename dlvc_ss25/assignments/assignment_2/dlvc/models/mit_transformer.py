@@ -156,14 +156,25 @@ class Block(nn.Module):
                 m.bias.data.zero_()
 
     def forward(self, x, H, W):
-        #TODO implement the forward pass of one Transformer block
+        # implements the forward pass of one Transformer block
         # follow the instruction line by line
-        x1 = ...# apply self.norm1 to x
-        x1 = ...# apply self.attn to x1
+
+        # apply normalization then calculate attention
+        # see also Attention.forward(self, x, H, W):
+        x1 = self.norm1(x)
+        x1 = self.attn(x1, H, W)
+
+        # appaly drop path and add residual
         x1 = x + self.drop_path(x1)
-        x2 = ...# apply self.norm2 to x1
-        x2 = ...# apply self.mlp to x2
+
+        # apply normalization then MLP
+        # see also Mlp.forward(self, x, H, W)
+        x2 = self.norm2(x1)
+        x2 = self.mlp(x2, H, W)
+
+        # apply drop path and residual add
         x2 = x1 + self.drop_path(x2)
+
         return x2
 
 class OverlapPatchEmbed(nn.Module):
@@ -173,12 +184,23 @@ class OverlapPatchEmbed(nn.Module):
     def __init__(self, img_size=224, patch_size=7, stride=4, in_chans=3, embed_dim=768):
         super().__init__()
         
-        #TODO implement 
         # compute the new H an W given the original image size and the patchsize 
-        # (we only look at quadratic patches meaning patch_size is same for H and W)
-        self.H, self.W = ...
+        # we only look at quadratic patches meaning patch_size is same for H
+        # and W
+        """
+        We assume square patch size (= kernel size), hence
+            padding = patch_size // 2.
+        We compute output height/width after a Conv2D with
+            dim = floor((img_size + 2 * padding - patch_size) / stride) + 1.
+        See also `compute_required_padding()` from Assignment 1 (`cnn.py`).
+        """
+        padding = patch_size // 2
+        self.H = (img_size + 2 * padding - patch_size) // stride + 1
+        self.W = self.H 
+
         # compute the number of patches given the new H and W
-        self.num_patches = ...
+        # similar to our `num_patches` in Assignment 1 (`vit.py`)
+        self.num_patches = self.H * self.W
         
         self.proj = nn.Conv2d(in_chans, embed_dim, kernel_size=patch_size, stride=stride,
                               padding=(patch_size // 2, patch_size // 2))
@@ -319,13 +341,3 @@ class MixVisionTransformer(nn.Module):
         outs.append(x)
 
         return outs
-
-
-           
-
-
-
-
-
-
-

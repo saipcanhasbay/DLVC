@@ -1,0 +1,44 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "train.py: fcn_scratch",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train",
+            "args": ["--model", "fcn_scratch"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+        {
+            "name": "train.py: fcn_pretrained",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train",
+            "args": ["--model", "fcn_pretrained"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+        {
+            "name": "train_segformer.py: Oxford from scratch",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train_segformer",
+            "args": ["--dataset", "oxford"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+        {
+            "name": "train_segformer.py: Cityscape from scratch",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train_segformer",
+            "args": ["--dataset", "city"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+    ]
+}
