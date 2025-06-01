@@ -30,13 +30,74 @@
             "args": ["--dataset", "oxford"],
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "train_segformer.py: Oxford, fine tuning, encoder frozen",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train_segformer",
+            "args": [
+                "--dataset", "oxford",
+                "--pretrained_encoder_path", "saved_models/segformer__city_from-scratch/SegFormer_model_best.pth",
+                "--freeze_encoder"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+        {
+            "name": "train_segformer.py: Oxford, fine tuning, encoder unfrozen",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "train_segformer",
+            "args": [
+                "--dataset", "oxford",
+                "--pretrained_encoder_path", "saved_models/segformer__city_from-scratch/SegFormer_model_best.pth",
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
         },     
         {
             "name": "train_segformer.py: Cityscape from scratch",
             "type": "debugpy",
             "request": "launch",
             "module": "train_segformer",
-            "args": ["--dataset", "city"],
+            "args": ["--dataset", "city", "--batch_size", "16", "--num_epochs", "40"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+        {
+            "name": "Segformerf oxford_from_scratch: viz_pets_extended, best",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "viz_pets_extended",
+            "args": [
+                "--model_path", "saved_models/segformer__oxford_from-scratch/SegFormer_model_best.pth",
+                "--model_type", "SegFormer"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+        {
+            "name": "Segformerf segformer__oxford_finetuning: viz_pets_extended, best",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "viz_pets_extended",
+            "args": [
+                "--model_path", "saved_models/segformer__oxford_finetuning/SegFormer_model_best.pth",
+                "--model_type", "SegFormer"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },     
+        {
+            "name": "Resnet50 Pretrained: viz_pets_extended, best",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "viz_pets_extended",
+            "args": [
+                "--model_path", "saved_models/fcn_pretrained/FCN_model_best.pth",
+                "--model_type", "FCN_Resnet50"
+            ],
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}"
         },     

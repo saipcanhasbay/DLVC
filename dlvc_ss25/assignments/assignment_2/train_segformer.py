@@ -135,7 +135,7 @@ def train(args):
                     device,
                     args.num_epochs, 
                     model_save_dir,
-                    batch_size=64,
+                    batch_size=args.batch_size,
                     val_frequency = val_frequency,
                     model_name_postfix=model_name_postfix)
     trainer.train()
@@ -169,6 +169,9 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--num_epochs", type=int, default=31, help="Number of training epochs."
+    )
+    parser.add_argument(
+        "--batch_size", type=int, default=64, help="Batch size."
     )
     parser.add_argument(
         "--lr", type=float, default=0.001, help="Learning rate for AdamW."
